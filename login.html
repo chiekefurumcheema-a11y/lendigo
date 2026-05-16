@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Lendigo</title>
+  <meta name="description" content="Log in to your Lendigo account to manage your loans.">
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAAAAXNSR0IArs4c6QAAATRJREFUOE+dkr1KA0EUhb9JEk0RBBEUsbLwB6y089dsBEEbKx/BV7Cw8yVsLHwF8QVsxCZgYyMGUQSxkIi72dmxO5tN1Btm7j3nzJl7L4Mfm/H9BfCAK6ABrIAv4Ak4BHb+cVYDs8AyMATUgTvgAtjMMk2ArMIRUANugO08/A2w/B+mDbAPtNMuYFTgFHgEdtNuS61C3KwJOslpDGh5OdrurwVX6dEKPCULNVx7C7hJj4wtD7Y6wJWYRNaBBLgELoBPO2Vb+ATW8hRzr31JD2aAq1R4DuwCM+nnFuA4Z7oD5JPPgSegn54VYU+AWeArVX8FvIBpBZ6T2iKwmnblB89J86OzXwVmkxo5Nq2/ZAf9ut/nQRF2Jw3GpkaMn/XqT7/AN5ErKqUFJRLsAAAAAElFTkSuQmCC">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">Lend<span>igo</span></a>
+      <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="loan-application.html">Apply for Loan</a>
+        <a href="login.html">Login</a>
+        <a href="register.html" class="btn btn-primary">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="auth-section">
+    <div class="container">
+      <div class="auth-card">
+        <h2>Welcome Back</h2>
+        <p>Log in to your Lendigo account</p>
+
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter your password" required>
+          </div>
+          <div style="text-align:right;margin-bottom:15px;">
+            <a href="#" style="color:#1a7a3a;font-size:13px;font-weight:500;">Forgot Password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary">Log In</button>
+        </form>
+
+        <div class="divider">or continue with</div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <button class="btn btn-outline" style="font-size:13px;padding:10px;" onclick="alert('Google login coming soon')">Google</button>
+          <button class="btn btn-outline" style="font-size:13px;padding:10px;" onclick="alert('Facebook login coming soon')">Facebook</button>
+        </div>
+
+        <div class="auth-footer">
+          Don't have an account? <a href="register.html">Create one</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

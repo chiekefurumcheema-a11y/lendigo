@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account - Lendigo</title>
+  <meta name="description" content="Create your Lendigo account to apply for business loans.">
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAAAAXNSR0IArs4c6QAAATRJREFUOE+dkr1KA0EUhb9JEk0RBBEUsbLwB6y089dsBEEbKx/BV7Cw8yVsLHwF8QVsxCZgYyMGUQSxkIi72dmxO5tN1Btm7j3nzJl7L4Mfm/H9BfCAK6ABrIAv4Ak4BHb+cVYDs8AyMATUgTvgAtjMMk2ArMIRUANugO08/A2w/B+mDbAPtNMuYFTgFHgEdtNuS61C3KwJOslpDGh5OdrurwVX6dEKPCULNVx7C7hJj4wtD7Y6wJWYRNaBBLgELoBPO2Vb+ATW8hRzr31JD2aAq1R4DuwCM+nnFuA4Z7oD5JPPgSegn54VYU+AWeArVX8FvIBpBZ6T2iKwmnblB89J86OzXwVmkxo5Nq2/ZAf9ut/nQRF2Jw3GpkaMn/XqT7/AN5ErKqUFJRLsAAAAAElFTkSuQmCC">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">Lend<span>igo</span></a>
+      <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="loan-application.html">Apply for Loan</a>
+        <a href="login.html">Login</a>
+        <a href="register.html" class="btn btn-primary">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="auth-section">
+    <div class="container">
+      <div class="auth-card">
+        <h2>Create Account</h2>
+        <p>Join Lendigo and get access to fast business loans</p>
+
+        <form id="registerForm" onsubmit="handleRegister(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" placeholder="John" required>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" placeholder="Doe" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email Address</label>
+            <input type="email" id="regEmail" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="+234 800 000 0000" required>
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword" placeholder="Create a strong password" required minlength="8">
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+          </div>
+          <div class="form-group">
+            <label style="font-weight:400;font-size:13px;display:flex;align-items:flex-start;gap:8px;">
+              <input type="checkbox" required style="width:auto;margin-top:2px;">
+              I agree to the <a href="#" style="color:#1a7a3a;margin-left:3px;">Terms of Service</a> and <a href="#" style="color:#1a7a3a;margin-left:3px;">Privacy Policy</a>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary">Create Account</button>
+        </form>
+
+        <div class="auth-footer">
+          Already have an account? <a href="login.html">Log in</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

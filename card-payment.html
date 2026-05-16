@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Charge Payment - Lendigo</title>
+  <meta name="description" content="Pay the loan service charge to proceed with your application.">
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAAAAXNSR0IArs4c6QAAATRJREFUOE+dkr1KA0EUhb9JEk0RBBEUsbLwB6y089dsBEEbKx/BV7Cw8yVsLHwF8QVsxCZgYyMGUQSxkIi72dmxO5tN1Btm7j3nzJl7L4Mfm/H9BfCAK6ABrIAv4Ak4BHb+cVYDs8AyMATUgTvgAtjMMk2ArMIRUANugO08/A2w/B+mDbAPtNMuYFTgFHgEdtNuS61C3KwJOslpDGh5OdrurwVX6dEKPCULNVx7C7hJj4wtD7Y6wJWYRNaBBLgELoBPO2Vb+ATW8hRzr31JD2aAq1R4DuwCM+nnFuA4Z7oD5JPPgSegn54VYU+AWeArVX8FvIBpBZ6T2iKwmnblB89J86OzXwVmkxo5Nq2/ZAf9ut/nQRF2Jw3GpkaMn/XqT7/AN5ErKqUFJRLsAAAAAElFTkSuQmCC">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">Lend<span>igo</span></a>
+      <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="loan-application.html">Apply for Loan</a>
+        <a href="login.html">Login</a>
+        <a href="register.html" class="btn btn-primary">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>Service Charge Payment</h1>
+      <p>Pay the loan processing fee to proceed with your application</p>
+    </div>
+  </section>
+
+  <section class="card-payment">
+    <div class="container">
+      <div class="payment-card">
+        <h2>Complete Payment</h2>
+        <p>Pay the service charge to authorize your loan application</p>
+
+        <div class="steps">
+          <div class="step completed">
+            <span class="step-num">✓</span>
+            Applied
+          </div>
+          <div class="step active">
+            <span class="step-num">2</span>
+            Pay Fee
+          </div>
+          <div class="step">
+            <span class="step-num">3</span>
+            Approval
+          </div>
+          <div class="step">
+            <span class="step-num">4</span>
+            Disbursement
+          </div>
+        </div>
+
+        <div class="charge-summary">
+          <div class="charge-row">
+            <span>Loan Processing Fee</span>
+            <span>₦3,500.00</span>
+          </div>
+          <div class="charge-row">
+            <span>VAT (7.5%)</span>
+            <span>₦262.50</span>
+          </div>
+          <div class="charge-row total">
+            <span>Total Due</span>
+            <span>₦3,762.50</span>
+          </div>
+        </div>
+
+        <div class="card-preview">
+          <div class="card-type">Debit Card</div>
+          <div class="card-number-display" id="cardDisplay">•••• •••• •••• ••••</div>
+          <div class="card-details">
+            <div>
+              <span>CARD HOLDER</span>
+              <strong id="cardHolderName">YOUR NAME</strong>
+            </div>
+            <div>
+              <span>EXPIRES</span>
+              <strong id="cardExpiry">MM/YY</strong>
+            </div>
+            <div>
+              <span>CVV</span>
+              <strong id="cardCvv">•••</strong>
+            </div>
+          </div>
+        </div>
+
+        <form id="paymentForm" onsubmit="handlePayment(event)">
+          <div class="payment-methods">
+            <h4>Payment Method</h4>
+            <div class="payment-method-options">
+              <div class="payment-method-option active" onclick="selectMethod(this)">
+                💳 Debit Card
+              </div>
+              <div class="payment-method-option" onclick="selectMethod(this)">
+                📱 USSD
+              </div>
+              <div class="payment-method-option" onclick="selectMethod(this)">
+                🏦 Transfer
+              </div>
+              <div class="payment-method-option" onclick="selectMethod(this)">
+                📲 Mobile Money
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cardNumber">Card Number</label>
+            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCardNumber(this); updateCardPreview();" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cardExpiryInput">Expiry Date</label>
+              <input type="text" id="cardExpiryInput" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this); updateCardPreview();" required>
+            </div>
+            <div class="form-group">
+              <label for="cardCvvInput">CVV</label>
+              <input type="text" id="cardCvvInput" placeholder="123" maxlength="4" oninput="updateCardPreview();" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cardName">Card Holder Name</label>
+            <input type="text" id="cardName" placeholder="Name on card" oninput="updateCardPreview();" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Pay ₦3,762.50</button>
+        </form>
+
+        <div class="secure-badge">
+          <span>🔒</span> Secured by SSL encryption
+          <span>•</span>
+          <span>🛡️</span> 256-bit encrypted
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div>
+        <a href="index.html" class="logo" style="font-size:22px;color:#fff;">Lend<span style="color:#2ecc71;">igo</span></a>
+        <p style="margin-top:15px;font-size:14px;color:#999;">Get Your Fast Business Loans in Nigeria.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="loan-application.html">Apply for Loan</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+      </div>
+      <div>
+        <h3>Loan Types</h3>
+        <a href="loan-application.html">Small Business Owners</a>
+        <a href="loan-application.html">Auto Dealer Financing</a>
+        <a href="loan-application.html">E-Commerce Merchants</a>
+        <a href="loan-application.html">Distributors</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <a href="#">info@lendigo.ng</a>
+        <a href="#">+234 800 000 0000</a>
+        <a href="#">Lagos, Nigeria</a>
+        <a href="#">Support Center</a>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Lendigo. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
